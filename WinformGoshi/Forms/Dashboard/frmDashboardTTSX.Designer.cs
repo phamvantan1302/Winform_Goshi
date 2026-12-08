@@ -417,7 +417,6 @@
             this.dtpSearch.Name = "dtpSearch";
             this.dtpSearch.Size = new System.Drawing.Size(99, 20);
             this.dtpSearch.TabIndex = 48;
-            this.dtpSearch.CloseUp += new System.EventHandler(this.dtpSearch_CloseUp);
             this.dtpSearch.ValueChanged += new System.EventHandler(this.dtpSearch_ValueChanged);
             // 
             // lbTiLeChayChuyen

@@ -111,7 +111,7 @@ namespace WinformGoshi.Forms.Dashboard
             for (int i = 0; i < lschart1.Count; i++)
             {
                 double sldung = 0;
-                if (i != lschart1.Count-1)
+                if (i != lschart1.Count - 1)
                 {
                     sldung = (lschart1[i + 1].created_at - lschart1[i].created_at).TotalSeconds;
                 }
@@ -174,27 +174,17 @@ namespace WinformGoshi.Forms.Dashboard
             {
                 DateTime dateSearch = new DateTime(dtpMonth.Value.Year, dtpMonth.Value.Month, day);
 
-                var lsorder = lsorder1.Where(x=> x.toDate.ToString("yyyy-MM-dd") == dateSearch.ToString("yyyy-MM-dd")).ToList();
+                var lsorder = lsorder1.Where(x => x.toDate.ToString("yyyy-MM-dd") == dateSearch.ToString("yyyy-MM-dd")).ToList();
 
                 foreach (var it in lsorder)
                 {
                     toDate = it.toDate;
                     fromDate = it.fromDate;
 
-                    if (toDate < fromDate)
-                    {
-                        if ((toDate - fromDate).TotalHours < 10)
-                            sumdung = 435;
-                        else
-                            sumdung = 615;
-                    }
-                    else
-                    {
-                        if ((toDate - fromDate).TotalHours < 10)
-                            sumdung = 480;
-                        else
-                            sumdung = 660;
-                    }
+                    bool isLessThan10Hours = (toDate - fromDate).TotalHours < 10;
+                    sumdung = toDate < fromDate
+                        ? (isLessThan10Hours ? 435 : 615)
+                        : (isLessThan10Hours ? 480 : 660);
 
                     List<DMStatusinfo> lsstatus1 = frmDashboardPTDungServices.getDSStatusinfo1(fromDate, toDate);
                     if (lsstatus1.Count > 0)
@@ -218,9 +208,7 @@ namespace WinformGoshi.Forms.Dashboard
                                 var duration = (nextMC.created_at - current.created_at).TotalSeconds;
 
                                 if (duration == 0 && DateTime.Now < toDate)
-                                {
                                     duration = (DateTime.Now - current.created_at).TotalSeconds;
-                                }
 
                                 if (duration > 120)
                                 {
@@ -242,7 +230,7 @@ namespace WinformGoshi.Forms.Dashboard
             for (int i = 0; i < lschart2.Count; i++)
             {
                 double sldung = 0;
-                if (i != lschart2.Count-1)
+                if (i != lschart2.Count - 1)
                 {
                     sldung = (lschart2[i + 1].created_at - lschart2[i].created_at).TotalSeconds;
                 }
@@ -262,7 +250,7 @@ namespace WinformGoshi.Forms.Dashboard
                         sumsl = g.Sum(x => x.sumsl)
                     })
                     .ToList();
-            double tongtgiandung = groupedList.Sum(x=> x.sumsl);
+            double tongtgiandung = groupedList.Sum(x => x.sumsl);
             //chart 2
             foreach (var item in groupedList)
             {

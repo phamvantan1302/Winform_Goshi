@@ -30,7 +30,7 @@ namespace WinformGoshi.Forms.Dashboard
             //tRefreshData.Tick += new EventHandler(loaddata);
             //tRefreshData.Interval = 30000;
             //tRefreshData.Enabled = true;
-            
+
         }
 
         private void loaddata(object sender, EventArgs e)
@@ -223,7 +223,7 @@ namespace WinformGoshi.Forms.Dashboard
 
                                 //act
                                 var listTrongNgay = lsstatus
-                                    .Where(x => x.created_at >= timebd && x.created_at<= timekt)
+                                    .Where(x => x.created_at >= timebd && x.created_at <= timekt)
                                     .ToList();
                                 for (int i = 0; i < listTrongNgay.Count; i++)
                                 {
@@ -242,7 +242,7 @@ namespace WinformGoshi.Forms.Dashboard
                                 }
 
                                 var listSLTrongNgay = frmDashboardQLTQMServices.getSLByNgay(timebd, timekt);
-                                if(listSLTrongNgay.Count > 0)
+                                if (listSLTrongNgay.Count > 0)
                                     if (listSLTrongNgay.LastOrDefault().quantity == 0)
                                     {
                                         slTTtrongngay = listSLTrongNgay[listSLTrongNgay.Count - 2].quantity;
@@ -272,7 +272,7 @@ namespace WinformGoshi.Forms.Dashboard
                                 };
                                 lsacthc.Add(dMacthc);
                             }
-                            
+
                             dMLV = new dataViewTable()
                             {
                                 ngay = day,
@@ -284,7 +284,7 @@ namespace WinformGoshi.Forms.Dashboard
                                 dMLV.tyleht = "O";
                             else
                                 dMLV.tyleht = "X";
-                            dMLV.tylecc = Math.Round(((dMLV.slact * 35) / (sumtimekh*60)) * 100, 0);
+                            dMLV.tylecc = Math.Round(((dMLV.slact * 35) / (sumtimekh * 60)) * 100, 0);
                             lsLV.Add(dMLV);
 
                         }
@@ -313,7 +313,7 @@ namespace WinformGoshi.Forms.Dashboard
                         lsLV.Add(dMLV);
                     }
 
-                    
+
                 }
 
                 //show act dem
@@ -343,7 +343,7 @@ namespace WinformGoshi.Forms.Dashboard
 
                 tylekhSeries.EmptyPointStyle.BorderDashStyle = ChartDashStyle.Dash;
                 tylekhSeries.EmptyPointStyle.MarkerStyle = MarkerStyle.Cross;
-                
+
                 tylekhSeries.BorderDashStyle = ChartDashStyle.Dash;
 
                 for (int day = 1; day <= 31; day++)
@@ -372,10 +372,10 @@ namespace WinformGoshi.Forms.Dashboard
                         else
                         {
                             DataPoint point = new DataPoint();
-                            if(item.calv == "S4")
-                                point.SetValueXY(day-0.3, item.tylecc);
+                            if (item.calv == "S4")
+                                point.SetValueXY(day - 0.3, item.tylecc);
                             else
-                                point.SetValueXY(day+0.3, item.tylecc);
+                                point.SetValueXY(day + 0.3, item.tylecc);
                             point.Label = $"{Math.Round(item.tylecc, 0)}%";
                             point.LabelForeColor = Color.Green;
                             tyleSeries.Points.Add(point);
@@ -401,9 +401,9 @@ namespace WinformGoshi.Forms.Dashboard
             dgv.Rows.Add(5);
 
             dgv.Rows[0].Cells[0].Value = "Ca";
-            for (int i = 0; i< lsLV.Count; i++)
+            for (int i = 0; i < lsLV.Count; i++)
             {
-                dgv.Rows[0].Cells[i+1].Value = lsLV[i].calv.ToString();
+                dgv.Rows[0].Cells[i + 1].Value = lsLV[i].calv.ToString();
             }
 
             dgv.Rows[1].Cells[0].Value = "Sản lượng KH";
@@ -431,7 +431,7 @@ namespace WinformGoshi.Forms.Dashboard
             {
                 dgv.Rows[4].Cells[i + 1].Value = lsLV[i].tylecc.ToString() + "%";
             }
-                        
+
         }
 
         private void dgv_SelectionChanged(object sender, EventArgs e)

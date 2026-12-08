@@ -27,7 +27,7 @@ namespace WinformGoshi.Forms.Dashboard
         private bool isFormClosing = false;
         private bool checktb = true;
         private DateTime datenow = DateTime.Now;
-        public frmDashboardTTSX()        
+        public frmDashboardTTSX()
         {
             InitializeComponent();
 
@@ -98,11 +98,12 @@ namespace WinformGoshi.Forms.Dashboard
                 idca = int.Parse(cbbCa.SelectedValue.ToString());
 
             mmtb = frmDashboardTTSXServices.getMMTB(datenow, line, mode);
-
             status = frmDashboardTTSXServices.getStatusinfo(mmtb);
+
             btnMD.BackColor = Color.White;
             btnRun.BackColor = Color.White;
             btnStop.BackColor = Color.White;
+
             if (checktb)
             {
                 checktb = false;
@@ -138,7 +139,7 @@ namespace WinformGoshi.Forms.Dashboard
 
             if (cbbChuyen.SelectedValue != null)
                 line = cbbChuyen.SelectedValue.ToString();
-            if(cbbModel.SelectedValue != null)
+            if (cbbModel.SelectedValue != null)
                 mode = cbbModel.SelectedValue.ToString();
             if (cbbCa.SelectedValue != null)
                 idca = int.Parse(cbbCa.SelectedValue.ToString());
@@ -195,7 +196,7 @@ namespace WinformGoshi.Forms.Dashboard
                         0
                         );
 
-                        if (ktTime < bdTime) 
+                        if (ktTime < bdTime)
                         {
                             var preDay = datenow.AddDays(-1);
                             timebd = new DateTime(
@@ -234,7 +235,6 @@ namespace WinformGoshi.Forms.Dashboard
                     }
 
                     double timeSanXuat = sumtimeca - timedung;
-
                     if (timeSanXuat <= 0)
                     {
                         return;
@@ -242,19 +242,8 @@ namespace WinformGoshi.Forms.Dashboard
 
                     timeCT = timeSanXuat / slkh;
 
-                    // Bdau ca
-                    //dMShowChart = new DMShowChart()
-                    //{
-                    //    model = "",
-                    //    status = "startup",
-                    //    start = timebd.ToString("HH:mm"),
-                    //    end = item.fromdate.ToString("HH:mm"),
-                    //    slstart = 0,
-                    //    slend = 0
-                    //};
-                    //dschart.Add(dMShowChart);
                     // Tam dung
-                    for(int i = 0; i< getTimeCa.Count; i++)
+                    for (int i = 0; i < getTimeCa.Count; i++)
                     {
                         dMShowChart = new DMShowChart()
                         {
@@ -263,15 +252,14 @@ namespace WinformGoshi.Forms.Dashboard
                             start = getTimeCa[i].fromdate.ToString("HH:mm"),
                             end = getTimeCa[i].todate.ToString("HH:mm"),
                         };
-                        if(i - 1 >= 0)
-                            dMShowChart.slstart = Math.Round(sumtime/timeCT, 0);
+                        if (i - 1 >= 0)
+                            dMShowChart.slstart = Math.Round(sumtime / timeCT, 0);
                         else
                             dMShowChart.slstart = 0;
                         dMShowChart.slend = dMShowChart.slstart;
                         dschart.Add(dMShowChart);
 
                         //máy chay sau khi dung
-                        // Thay vì chỉ check dMShowChart.end != kthuc, hãy tính thời gian chạy thực tế
                         double runDuration = 0;
                         if (i + 1 < getTimeCa.Count)
                         {
@@ -417,7 +405,7 @@ namespace WinformGoshi.Forms.Dashboard
                         var current = lsstatus1[i];
                         var next = lsstatus1[i];
                         var nextMC = lsstatus1[i];
-                        
+
                         if (i != lsstatus1.Count - 1)
                         {
                             next = lsstatus1[i + 1];
@@ -435,7 +423,7 @@ namespace WinformGoshi.Forms.Dashboard
                                 duration = (DateTime.Now - current.created_at).TotalSeconds;
                                 checkendca = true;
                             }
-                            else if(duration == 0 && DateTime.Now >= timekt)
+                            else if (duration == 0 && DateTime.Now >= timekt)
                             {
                                 duration = (timekt - current.created_at).TotalSeconds;
                                 checkendca = true;
@@ -448,10 +436,10 @@ namespace WinformGoshi.Forms.Dashboard
                                 if (!checkendca)
                                 {
                                     lsstatus.Add(CloneStatus(nextMC));
-                                    if(nextMC.status == "MAY_CHAY")
+                                    if (nextMC.status == "MAY_CHAY")
                                         i++;
                                 }
-                                
+
                                 if (lsstatus.Count > 1)
                                 {
                                     timedungByPhut += (lsstatus.LastOrDefault().created_at - lsstatus[lsstatus.Count - 2].created_at).TotalMinutes;
@@ -477,12 +465,12 @@ namespace WinformGoshi.Forms.Dashboard
 
                             var duration = (nextMC.created_at - current.created_at).TotalSeconds;
 
-                            if (duration == 0 && DateTime.Now < timekt && countttnext == lsstatus1.Count-1)
+                            if (duration == 0 && DateTime.Now < timekt && countttnext == lsstatus1.Count - 1)
                             {
                                 duration = (DateTime.Now - current.created_at).TotalSeconds;
                                 checkendca = true;
                             }
-                            else if(duration == 0 && DateTime.Now >= timekt && countttnext == lsstatus1.Count-1)
+                            else if (duration == 0 && DateTime.Now >= timekt && countttnext == lsstatus1.Count - 1)
                             {
                                 duration = (timekt - current.created_at).TotalSeconds;
                                 checkendca = true;
@@ -503,9 +491,9 @@ namespace WinformGoshi.Forms.Dashboard
                                     timedungByPhut += (lsstatus.LastOrDefault().created_at - lsstatus[lsstatus.Count - 2].created_at).TotalMinutes;
                                 }
                             }
-                            else if(lsstatus.Count > 0)
+                            else if (lsstatus.Count > 0)
                             {
-                                
+
                             }
                         }
                     }
@@ -513,7 +501,6 @@ namespace WinformGoshi.Forms.Dashboard
             }
             catch (Exception)
             {
-
             }
 
             List<DMCounterinfo> lscounter = frmDashboardTTSXServices.getDSCounterinfo(timebd, timekt, mmtb);
@@ -554,7 +541,7 @@ namespace WinformGoshi.Forms.Dashboard
                 {
                     if (lsstatus[i].status == "MAY_DUNG" || lsstatus[i].status == "KHONG_CO_TRANG_THAI")
                     {
-                        if (1==1)
+                        if (1 == 1)
                         {
                             dMShowChart = new DMShowChart()
                             {
@@ -580,7 +567,7 @@ namespace WinformGoshi.Forms.Dashboard
                                                         .OrderByDescending(x => x.created_at)
                                                         .FirstOrDefault()?.quantity ?? 0;
                                 }
-                                
+
                             }
                             else
                             {
@@ -646,7 +633,7 @@ namespace WinformGoshi.Forms.Dashboard
                     }
                     else if (lsstatus[i].status == "MAY_CHAY")
                     {
-                        
+
                     }
                     else if (lsstatus[i].status == "MAY_LOI")
                     {
@@ -723,7 +710,7 @@ namespace WinformGoshi.Forms.Dashboard
 
                             dschart.Add(dMShowChart);
                         }
-                            
+
                     }
                 }
             }
@@ -970,7 +957,7 @@ namespace WinformGoshi.Forms.Dashboard
                     BorderWidth = 1
                 };
                 chart1.ChartAreas[0].AxisX.StripLines.Add(strip);
-            }   
+            }
 
             //show sl tt plan + act
             double counttime = 0, sllbact = 0, sllbPlan = 0, timedungKH = 0;
@@ -978,7 +965,7 @@ namespace WinformGoshi.Forms.Dashboard
 
             if (dschart.Count > 0)
             {
-                lbACT.Text = Math.Round(dschart.LastOrDefault().slend,0).ToString();
+                lbACT.Text = Math.Round(dschart.LastOrDefault().slend, 0).ToString();
                 lbTotalACT.Text = Math.Round(dschart.LastOrDefault().slend, 0).ToString();
             }
             else
@@ -986,11 +973,11 @@ namespace WinformGoshi.Forms.Dashboard
                 lbACT.Text = "0";
                 lbTotalACT.Text = "0";
             }
-            for (int i = 0; i< getTimeCa.Count; i++)
+            for (int i = 0; i < getTimeCa.Count; i++)
             {
-                if (i+1 != getTimeCa.Count)
+                if (i + 1 != getTimeCa.Count)
                 {
-                    if (DateTime.Now >= getTimeCa[i].todate && DateTime.Now < getTimeCa[i+1].fromdate)
+                    if (DateTime.Now >= getTimeCa[i].todate && DateTime.Now < getTimeCa[i + 1].fromdate)
                     {
                         timedungKH += (getTimeCa[i].todate - getTimeCa[i].fromdate).TotalSeconds;
                         break;
@@ -1004,15 +991,15 @@ namespace WinformGoshi.Forms.Dashboard
                     {
                         timedungKH += (getTimeCa[i].todate - getTimeCa[i].fromdate).TotalSeconds;
                     }
-                }else if (i== getTimeCa.Count-1)
+                }
+                else if (i == getTimeCa.Count - 1)
                 {
                     timedungKH += (getTimeCa[i].todate - getTimeCa[i].fromdate).TotalSeconds;
                 }
             }
             if (DateTime.Now >= timekt)
-            {
                 counttime = (timekt - timebd).TotalSeconds;
-            }else
+            else
                 counttime = (DateTime.Now - timebd).TotalSeconds;
 
             try
@@ -1035,8 +1022,8 @@ namespace WinformGoshi.Forms.Dashboard
                 else
                     lbTotalDIF.ForeColor = Color.Red;
             }
-            catch(Exception) { }
-            
+            catch (Exception) { }
+
             // show table 1
             dgvDungThucTe.Rows.Clear();
             dgvDungThucTe.Font = new Font("Times New Roman", 9, FontStyle.Regular);
@@ -1046,7 +1033,7 @@ namespace WinformGoshi.Forms.Dashboard
             int indexRow = 0;
             if (lsstatus.Count > 0)
             {
-                for(int i = 0; i < lsstatus.Count; i++)
+                for (int i = 0; i < lsstatus.Count; i++)
                 {
                     if (lsstatus[i].status == "MAY_DUNG" || lsstatus[i].status == "MAY_LOI" || lsstatus[i].status == "KHONG_CO_TRANG_THAI")
                     {
@@ -1055,9 +1042,8 @@ namespace WinformGoshi.Forms.Dashboard
                         {
                             dgvDungThucTe.Rows[indexRow].Cells[0].Value = lsstatus[i].shifttimetableexception_name;
                             dgvDungThucTe.Rows[indexRow].Cells[1].Value = lsstatus[i].created_at.ToString("HH:mm");
-                            if (i+1 == lsstatus.Count)
+                            if (i + 1 == lsstatus.Count)
                             {
-                                
                                 if (DateTime.Now <= timekt)
                                 {
                                     dgvDungThucTe.Rows[indexRow].Cells[2].Value = DateTime.Now.ToString("HH:mm");
@@ -1091,7 +1077,7 @@ namespace WinformGoshi.Forms.Dashboard
                                 else
                                 {
                                     dgvDungThucTe.Rows[indexRow].Cells[2].Value = timekt.ToString("HH:mm");
-                                    dgvDungThucTe.Rows[indexRow].Cells[3].Value = Math.Round((timekt - lsstatus[i].created_at).TotalMinutes,1).ToString() + "'";
+                                    dgvDungThucTe.Rows[indexRow].Cells[3].Value = Math.Round((timekt - lsstatus[i].created_at).TotalMinutes, 1).ToString() + "'";
                                 }
                             }
                             else
@@ -1147,7 +1133,6 @@ namespace WinformGoshi.Forms.Dashboard
                                         dgvKeHoachAndThucTe.Rows[indexRow].Cells[2].Value = Math.Round((timekt - lsstatus[j].created_at).TotalMinutes, 1).ToString();
                                         dgvKeHoachAndThucTe.Rows[indexRow].Cells[3].Value = Math.Round(((timekt - lsstatus[j].created_at).TotalMinutes - (getTimeCa[i].todate - getTimeCa[i].fromdate).TotalMinutes), 2).ToString();
                                     }
-                                    
                                 }
                                 else
                                 {
@@ -1155,10 +1140,9 @@ namespace WinformGoshi.Forms.Dashboard
                                     dgvKeHoachAndThucTe.Rows[indexRow].Cells[2].Value = Math.Round((lsstatus[j + 1].created_at - lsstatus[j].created_at).TotalMinutes, 1).ToString();
                                     dgvKeHoachAndThucTe.Rows[indexRow].Cells[3].Value = Math.Round(((lsstatus[j + 1].created_at - lsstatus[j].created_at).TotalMinutes - (getTimeCa[i].todate - getTimeCa[i].fromdate).TotalMinutes), 1).ToString();
                                 }
-                                
-                            }j++;
+                            }
+                            j++;
                         }
-
                     }
                     else
                     {
@@ -1181,7 +1165,6 @@ namespace WinformGoshi.Forms.Dashboard
                             {
                                 sumtgloi += Math.Round((timekt - lsstatus[i].created_at).TotalMinutes, 1);
                             }
-                            
                         }
                         else
                         {
@@ -1235,10 +1218,11 @@ namespace WinformGoshi.Forms.Dashboard
                         else
                             sumtimekh = 660;
                     }
+
                     double a = (timekt - timebd).TotalMinutes - 60;
                     double b = double.Parse(lbTotalACT.Text);
                     double ct = double.Parse(txtCT.Text);
-                    lbTiLeChayChuyen.Text = Math.Round((b*35 / (sumtimekh*60)) * 100, 1).ToString() + "%";
+                    lbTiLeChayChuyen.Text = Math.Round((b * 35 / (sumtimekh * 60)) * 100, 1).ToString() + "%";
                     //lbTiLeChayChuyen.Text = Math.Round(((a - (sumCol2+ sumtgloi)) / (timekt - timebd).TotalSeconds) * 100, 1).ToString() + "%";
                     if (Math.Round((sumtimeact / 60), 0) > (timekt - timebd).TotalMinutes)
                         lbTyLeHT.Text = "Không đạt";
@@ -1252,7 +1236,6 @@ namespace WinformGoshi.Forms.Dashboard
                 }
             }
             catch (Exception) { }
-
         }
 
         private DateTime GetChartDate(DateTime curDay, TimeSpan time, TimeSpan shiftStart, TimeSpan shiftEnd)
@@ -1261,7 +1244,6 @@ namespace WinformGoshi.Forms.Dashboard
 
             if (isNightShift)
             {
-                // Vì curDay là ngày kết thúc ca (sáng hôm sau), nên các giờ từ 18:40 đến 23:59 
                 // phải lùi về ngày hôm trước (-1 ngày)
                 if (time >= shiftStart)
                 {
@@ -1299,7 +1281,7 @@ namespace WinformGoshi.Forms.Dashboard
 
         public static DMStatusinfo CloneStatus(DMStatusinfo source)
         {
-            return  new DMStatusinfo
+            return new DMStatusinfo
             {
                 id = source.id,
                 machinecode = source.machinecode,
@@ -1342,7 +1324,7 @@ namespace WinformGoshi.Forms.Dashboard
                         break;
                     }
                 }
-                
+
                 if (timenow > timekt)
                     counttime = (timekt - timebd).TotalSeconds - counttime;
                 else
@@ -1379,7 +1361,6 @@ namespace WinformGoshi.Forms.Dashboard
 
         private List<DMStatusinfo> statusFilter(List<DMStatusinfo> lsstatus1, List<DMStatusinfo> lsstatus, DateTime timekt)
         {
-            
             return lsstatus;
         }
 
@@ -1387,13 +1368,7 @@ namespace WinformGoshi.Forms.Dashboard
         {
             InitializeComponent();
             //dtpSearch.Value = DateTime.Now;
-            
             //loaddata(null, null);
-        }
-
-        private void dtpSearch_CloseUp(object sender, EventArgs e)
-        {
-            
         }
 
         private void cbbCa_SelectedIndexChanged(object sender, EventArgs e)
