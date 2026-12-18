@@ -92,5 +92,12 @@ namespace WinformGoshi.Forms.main
             frm.MdiParent = this;
             frm.Show();
         }
+
+        private void demoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmDemoDashboard frm = new frmDemoDashboard();
+            frm.MdiParent = this;
+            frm.Show();
+        }
     }
 }

@@ -33,6 +33,7 @@
             this.mnuDBSanXuat = new System.Windows.Forms.ToolStripMenuItem();
             this.dashboardQuảnLýQTMToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dashboardToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.demoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuStrip.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -53,7 +54,8 @@
             this.dashboardToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuDBSanXuat,
             this.dashboardQuảnLýQTMToolStripMenuItem,
-            this.dashboardToolStripMenuItem1});
+            this.dashboardToolStripMenuItem1,
+            this.demoToolStripMenuItem});
             this.dashboardToolStripMenuItem.Name = "dashboardToolStripMenuItem";
             this.dashboardToolStripMenuItem.Size = new System.Drawing.Size(85, 35);
             this.dashboardToolStripMenuItem.Text = "Dashboard";
@@ -78,6 +80,13 @@
             this.dashboardToolStripMenuItem1.Size = new System.Drawing.Size(331, 22);
             this.dashboardToolStripMenuItem1.Text = "Dashboard Phân tích thời gian dừng chuyền";
             this.dashboardToolStripMenuItem1.Click += new System.EventHandler(this.dashboardToolStripMenuItem1_Click);
+            // 
+            // demoToolStripMenuItem
+            // 
+            this.demoToolStripMenuItem.Name = "demoToolStripMenuItem";
+            this.demoToolStripMenuItem.Size = new System.Drawing.Size(331, 22);
+            this.demoToolStripMenuItem.Text = "Demo";
+            this.demoToolStripMenuItem.Click += new System.EventHandler(this.demoToolStripMenuItem_Click);
             // 
             // frmMain
             // 
@@ -106,5 +115,6 @@
         private System.Windows.Forms.ToolStripMenuItem mnuDBSanXuat;
         private System.Windows.Forms.ToolStripMenuItem dashboardQuảnLýQTMToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem dashboardToolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem demoToolStripMenuItem;
     }
 }
